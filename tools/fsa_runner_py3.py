@@ -282,7 +282,7 @@ def is_task_complete() -> bool:
 
 
 # Supported targets for validation
-SUPPORTED_TARGETS = ["bed", "chair", "toilet", "sofa", "tv_monitor"]
+SUPPORTED_TARGETS = ["bed", "chair", "toilet", "couch", "tv"]
 
 
 if __name__ == "__main__":
@@ -320,24 +320,21 @@ if __name__ == "__main__":
     print(f"\nInitial state: {fsa.current_state}")
     print(f"Required targets: {fsa.get_required_targets()}")
 
-    # Simulate finding chair
-    print("\n--- Robot finds: chair ---")
-    if fsa.update({"chair"}):
-        print(f"State changed to: {fsa.current_state}")
-    print(f"Required targets: {fsa.get_required_targets()}")
-    print(f"Task complete: {fsa.is_task_complete()}")
-
-    # Simulate finding bed
-    print("\n--- Robot finds: bed ---")
-    if fsa.update({"bed"}):
-        print(f"State changed to: {fsa.current_state}")
-    print(f"Required targets: {fsa.get_required_targets()}")
-    print(f"Task complete: {fsa.is_task_complete()}")
-
-    # Simulate finding toilet
+    # Simulate finding toilet (first target in formula)
     print("\n--- Robot finds: toilet ---")
     if fsa.update({"toilet"}):
         print(f"State changed to: {fsa.current_state}")
+    else:
+        print("No state change")
+    print(f"Required targets: {fsa.get_required_targets()}")
+    print(f"Task complete: {fsa.is_task_complete()}")
+
+    # Simulate finding chair (second target in formula)
+    print("\n--- Robot finds: chair ---")
+    if fsa.update({"chair"}):
+        print(f"State changed to: {fsa.current_state}")
+    else:
+        print("No state change")
     print(f"Required targets: {fsa.get_required_targets()}")
     print(f"Task complete: {fsa.is_task_complete()}")
 

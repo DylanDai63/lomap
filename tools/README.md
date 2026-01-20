@@ -3,6 +3,8 @@
 This directory contains tools for generating Finite State Automata (FSA) from LTL formulas
 and using them in Python 3.9 projects.
 
+**Supported targets:** chair, bed, toilet, couch, tv
+
 ## Overview
 
 ```

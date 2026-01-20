@@ -1,10 +1,10 @@
 #!/usr/bin/env python2
 # -*- coding: utf-8 -*-
 """
-Example: Generate FSA for 5 Targets Navigation Task
+Example: Generate FSA for Navigation Task
 
-This script demonstrates generating FSA for VLFM-LTL integration
-with the 5 supported targets: chair, bed, toilet, sofa, tv_monitor
+This script generates FSA for VLFM-LTL integration.
+Supported targets: chair, bed, toilet, couch, tv
 
 Usage:
     python2.7 example_5targets.py
@@ -114,30 +114,15 @@ def export_fsa_to_yaml(fsa, output_file, formula_str):
 
 def main():
     print("=" * 60)
-    print("FSA Generator - 5 Targets Example")
+    print("FSA Generator for VLFM-LTL")
     print("=" * 60)
 
-    # Define different formulas you might want to use
-    formulas = {
-        # Sequential: chair -> bed -> toilet (in order)
-        'sequential_3': 'F(chair && F(bed && F toilet))',
+    # LTL Formula: Find toilet first, then find chair
+    # Supported targets: chair, bed, toilet, couch, tv
+    formula = 'F(toilet && (F chair))'
 
-        # Visit all 5 (any order)
-        'visit_all_5': 'F chair && F bed && F toilet && F sofa && F tv_monitor',
-
-        # Sequential all 5
-        'sequential_5': 'F(chair && F(bed && F(toilet && F(sofa && F tv_monitor))))',
-
-        # Chair first, then any order for rest
-        'chair_first': 'F(chair && (F bed && F toilet && F sofa && F tv_monitor))',
-    }
-
-    # Select which formula to use
-    selected = 'sequential_3'  # Change this to try different formulas
-    formula = formulas[selected]
-
-    print("\nSelected formula type: {}".format(selected))
-    print("LTL Formula: {}".format(formula))
+    print("\nLTL Formula: {}".format(formula))
+    print("Meaning: Find toilet first, then find chair")
     print("")
 
     # Generate FSA
