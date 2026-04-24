@@ -1,0 +1,281 @@
+fsa:
+  states:
+  - !!python/unicode 'T0_S1'
+  - !!python/unicode 'T0_S2'
+  - !!python/unicode 'T0_init'
+  - !!python/unicode 'accept_all'
+  transitions:
+  - to: !!python/unicode 'T0_S1'
+    when_found: []
+    from: !!python/unicode 'T0_S1'
+    when_not_found:
+    - open_salt
+    - pour_salt
+    - take_salt
+    guard_expr: !!python/unicode '(!(pour_salt))'
+  - to: !!python/unicode 'T0_S1'
+    when_found:
+    - open_salt
+    from: !!python/unicode 'T0_S1'
+    when_not_found:
+    - pour_salt
+    - take_salt
+    guard_expr: !!python/unicode '(!(pour_salt))'
+  - to: !!python/unicode 'T0_S1'
+    when_found:
+    - take_salt
+    from: !!python/unicode 'T0_S1'
+    when_not_found:
+    - open_salt
+    - pour_salt
+    guard_expr: !!python/unicode '(!(pour_salt))'
+  - to: !!python/unicode 'T0_S1'
+    when_found:
+    - open_salt
+    - take_salt
+    from: !!python/unicode 'T0_S1'
+    when_not_found:
+    - pour_salt
+    guard_expr: !!python/unicode '(!(pour_salt))'
+  - to: !!python/unicode 'accept_all'
+    when_found:
+    - pour_salt
+    from: !!python/unicode 'T0_S1'
+    when_not_found:
+    - open_salt
+    - take_salt
+    guard_expr: !!python/unicode '(pour_salt)'
+  - to: !!python/unicode 'accept_all'
+    when_found:
+    - open_salt
+    - pour_salt
+    from: !!python/unicode 'T0_S1'
+    when_not_found:
+    - take_salt
+    guard_expr: !!python/unicode '(pour_salt)'
+  - to: !!python/unicode 'accept_all'
+    when_found:
+    - pour_salt
+    - take_salt
+    from: !!python/unicode 'T0_S1'
+    when_not_found:
+    - open_salt
+    guard_expr: !!python/unicode '(pour_salt)'
+  - to: !!python/unicode 'accept_all'
+    when_found:
+    - open_salt
+    - pour_salt
+    - take_salt
+    from: !!python/unicode 'T0_S1'
+    when_not_found: []
+    guard_expr: !!python/unicode '(pour_salt)'
+  - to: !!python/unicode 'T0_S1'
+    when_found:
+    - open_salt
+    from: !!python/unicode 'T0_S2'
+    when_not_found:
+    - pour_salt
+    - take_salt
+    guard_expr: !!python/unicode '((open_salt) && (!(pour_salt)))'
+  - to: !!python/unicode 'T0_S1'
+    when_found:
+    - open_salt
+    - take_salt
+    from: !!python/unicode 'T0_S2'
+    when_not_found:
+    - pour_salt
+    guard_expr: !!python/unicode '((open_salt) && (!(pour_salt)))'
+  - to: !!python/unicode 'T0_S2'
+    when_found: []
+    from: !!python/unicode 'T0_S2'
+    when_not_found:
+    - open_salt
+    - pour_salt
+    - take_salt
+    guard_expr: !!python/unicode '(!(open_salt))'
+  - to: !!python/unicode 'T0_S2'
+    when_found:
+    - pour_salt
+    from: !!python/unicode 'T0_S2'
+    when_not_found:
+    - open_salt
+    - take_salt
+    guard_expr: !!python/unicode '(!(open_salt))'
+  - to: !!python/unicode 'T0_S2'
+    when_found:
+    - take_salt
+    from: !!python/unicode 'T0_S2'
+    when_not_found:
+    - open_salt
+    - pour_salt
+    guard_expr: !!python/unicode '(!(open_salt))'
+  - to: !!python/unicode 'T0_S2'
+    when_found:
+    - pour_salt
+    - take_salt
+    from: !!python/unicode 'T0_S2'
+    when_not_found:
+    - open_salt
+    guard_expr: !!python/unicode '(!(open_salt))'
+  - to: !!python/unicode 'accept_all'
+    when_found:
+    - open_salt
+    - pour_salt
+    from: !!python/unicode 'T0_S2'
+    when_not_found:
+    - take_salt
+    guard_expr: !!python/unicode '((open_salt) && (pour_salt))'
+  - to: !!python/unicode 'accept_all'
+    when_found:
+    - open_salt
+    - pour_salt
+    - take_salt
+    from: !!python/unicode 'T0_S2'
+    when_not_found: []
+    guard_expr: !!python/unicode '((open_salt) && (pour_salt))'
+  - to: !!python/unicode 'T0_S1'
+    when_found:
+    - open_salt
+    - take_salt
+    from: !!python/unicode 'T0_init'
+    when_not_found:
+    - pour_salt
+    guard_expr: !!python/unicode '((open_salt) && (!(pour_salt)) && (take_salt))'
+  - to: !!python/unicode 'T0_S2'
+    when_found:
+    - take_salt
+    from: !!python/unicode 'T0_init'
+    when_not_found:
+    - open_salt
+    - pour_salt
+    guard_expr: !!python/unicode '((!(open_salt)) && (take_salt))'
+  - to: !!python/unicode 'T0_S2'
+    when_found:
+    - pour_salt
+    - take_salt
+    from: !!python/unicode 'T0_init'
+    when_not_found:
+    - open_salt
+    guard_expr: !!python/unicode '((!(open_salt)) && (take_salt))'
+  - to: !!python/unicode 'T0_init'
+    when_found: []
+    from: !!python/unicode 'T0_init'
+    when_not_found:
+    - open_salt
+    - pour_salt
+    - take_salt
+    guard_expr: !!python/unicode '(!(take_salt))'
+  - to: !!python/unicode 'T0_init'
+    when_found:
+    - pour_salt
+    from: !!python/unicode 'T0_init'
+    when_not_found:
+    - open_salt
+    - take_salt
+    guard_expr: !!python/unicode '(!(take_salt))'
+  - to: !!python/unicode 'T0_init'
+    when_found:
+    - open_salt
+    from: !!python/unicode 'T0_init'
+    when_not_found:
+    - pour_salt
+    - take_salt
+    guard_expr: !!python/unicode '(!(take_salt))'
+  - to: !!python/unicode 'T0_init'
+    when_found:
+    - open_salt
+    - pour_salt
+    from: !!python/unicode 'T0_init'
+    when_not_found:
+    - take_salt
+    guard_expr: !!python/unicode '(!(take_salt))'
+  - to: !!python/unicode 'accept_all'
+    when_found:
+    - open_salt
+    - pour_salt
+    - take_salt
+    from: !!python/unicode 'T0_init'
+    when_not_found: []
+    guard_expr: !!python/unicode '((open_salt) && (pour_salt) && (take_salt))'
+  - to: !!python/unicode 'accept_all'
+    when_found: []
+    from: !!python/unicode 'accept_all'
+    when_not_found:
+    - open_salt
+    - pour_salt
+    - take_salt
+    guard_expr: (1)
+  - to: !!python/unicode 'accept_all'
+    when_found:
+    - pour_salt
+    from: !!python/unicode 'accept_all'
+    when_not_found:
+    - open_salt
+    - take_salt
+    guard_expr: (1)
+  - to: !!python/unicode 'accept_all'
+    when_found:
+    - open_salt
+    from: !!python/unicode 'accept_all'
+    when_not_found:
+    - pour_salt
+    - take_salt
+    guard_expr: (1)
+  - to: !!python/unicode 'accept_all'
+    when_found:
+    - open_salt
+    - pour_salt
+    from: !!python/unicode 'accept_all'
+    when_not_found:
+    - take_salt
+    guard_expr: (1)
+  - to: !!python/unicode 'accept_all'
+    when_found:
+    - take_salt
+    from: !!python/unicode 'accept_all'
+    when_not_found:
+    - open_salt
+    - pour_salt
+    guard_expr: (1)
+  - to: !!python/unicode 'accept_all'
+    when_found:
+    - pour_salt
+    - take_salt
+    from: !!python/unicode 'accept_all'
+    when_not_found:
+    - open_salt
+    guard_expr: (1)
+  - to: !!python/unicode 'accept_all'
+    when_found:
+    - open_salt
+    - take_salt
+    from: !!python/unicode 'accept_all'
+    when_not_found:
+    - pour_salt
+    guard_expr: (1)
+  - to: !!python/unicode 'accept_all'
+    when_found:
+    - open_salt
+    - pour_salt
+    - take_salt
+    from: !!python/unicode 'accept_all'
+    when_not_found: []
+    guard_expr: (1)
+  name: Task FSA
+  propositions:
+  - open_salt
+  - pour_salt
+  - take_salt
+  usage:
+    steps:
+    - 1. Load this YAML file
+    - 2. Set current_state = initial_state
+    - 3. When robot finds a target, call transition(current_state, found_targets)
+    - 4. Update current_state to the returned next_state
+    - 5. Check if current_state in accepting_states to know if task is complete
+    description: How to use this FSA in Python 3.9
+  formula: F(take_salt & F(open_salt & F(pour_salt)))
+  initial_state: !!python/unicode 'T0_init'
+  accepting_states:
+  - !!python/unicode 'accept_all'
+  description: Finite State Automaton for sequential target navigation

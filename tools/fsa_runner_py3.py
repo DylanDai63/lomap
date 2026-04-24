@@ -298,7 +298,7 @@ if __name__ == "__main__":
     if not Path(yaml_file).exists():
         print(f"\nNo FSA file found at: {yaml_file}")
         print("Please run the lomap generator first:")
-        print("  python2.7 example_5targets.py")
+        print("  python2.7 fsa.py")
         sys.exit(1)
 
     # Load and demo the FSA

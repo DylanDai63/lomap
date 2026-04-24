@@ -45,7 +45,7 @@ and using them in Python 3.9 projects.
 ```bash
 # Option A: Use the example script
 cd /path/to/lomap/tools
-python2.7 example_5targets.py
+python2.7 fsa.py
 
 # Option B: Use the command-line tool with custom formula
 python2.7 generate_fsa.py --formula "F(chair && F(bed && F toilet))" --output task_fsa.yaml -v

@@ -7,7 +7,7 @@ This script generates FSA for VLFM-LTL integration.
 Supported targets: chair, bed, toilet, couch, tv
 
 Usage:
-    python2.7 example_5targets.py
+    python2.7 fsa.py
 
 Output:
     task_fsa.yaml - FSA in YAML format ready for Python 3.9
@@ -111,7 +111,6 @@ def export_fsa_to_yaml(fsa, output_file, formula_str):
 
     return fsa_data
 
-
 def main():
     print("=" * 60)
     print("FSA Generator for VLFM-LTL")
@@ -119,8 +118,18 @@ def main():
 
     # LTL Formula: Find toilet first, then find chair
     # Supported targets: chair, bed, toilet, couch, tv
-    formula = 'F(toilet && (F chair))'
-
+    # formula = 'F bed'
+    # formula = '(F bed) || (F tv) || (F chair) || (F couch) || (F toilet)' # case 0
+    # formula = '(F(bed && F(tv && F couch)) || F(toilet && F chair))' # case 1
+    # formula = 'F(tv && F toilet) || F(bed && F(chair && F(couch && F chair)))' # case 2
+    # formula = 'F(chair && F(tv && F couch) || F(bed && F toilet))' # case 3
+    # formula = 'F(chair && F(bed && F couch) || F(couch && F toilet))'  # case 4
+    # formula = 'F(chair && F(bed && F couch) || F(couch && F toilet))'  # case 5
+    # formula ='F(chair && F(tv && F couch)) && (!chair U tv) || F(toilet && F(couch && F(bed && F tv)))' # case 6
+    # formula = '(F(chair && F tv) && (!chair U tv)) || (F(toilet && F(chair && F tv)) && (!chair U tv))' # case 7
+    # formula = '(F(couch && F(toilet && F(bed && F chair))) || F(bed && (F couch || F toilet))) && (!couch U toilet) && (!bed U tv)'
+    # formula = '(F(toilet && F couch) || F(chair && F(tv ))) && (!chair W couch)'
+    formula = 'F(take_salt & F(open_salt & F(pour_salt)))'
     print("\nLTL Formula: {}".format(formula))
     print("Meaning: Find toilet first, then find chair")
     print("")

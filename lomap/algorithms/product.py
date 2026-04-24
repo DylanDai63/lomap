@@ -20,7 +20,6 @@
 from __future__ import print_function
 
 import itertools as it
-import operator as op
 import logging
 from collections import deque
 
@@ -79,7 +78,10 @@ def get_default_transition_data(current_state, next_state, **kwargs):
     -------
         Dictionary containing the data to be stored.
     '''
+
     return {'weight': kwargs.get('weight', None),
+            'confidence': kwargs.get('confidence', None),
+            'confidence_weight': kwargs.get('confidence_weight', None),
             'control': kwargs.get('control', None)}
 
 def process_product_initial_state(product_model, init_state, get_state_data,
@@ -224,7 +226,7 @@ def ts_times_fsa(ts, fsa, from_current=False, expand_finals=True,
             continue
 
         for ts_next_state, weight, control in ts.next_states_of_wts(ts_state,
-                                                     traveling_states=False):
+                                                                    traveling_states=False):
             ts_next_prop = ts.g.node[ts_next_state].get('prop', set())
             fsa_next_state = fsa.next_state(fsa_state, ts_next_prop)
             if fsa_next_state is not None:
@@ -237,8 +239,16 @@ def ts_times_fsa(ts, fsa, from_current=False, expand_finals=True,
                                                      ts=ts, fsa=fsa)
                     product_model.g.add_node(next_state, **next_state_data)
                     # Add transition w/ data
+                    # Get edge data from TS to preserve confidence
+                    ts_edge_data = ts.g[ts_state][ts_next_state] if ts.g.has_edge(ts_state, ts_next_state) else {}
+
+                    # Extract confidence from TS edge
+                    confidence = ts_edge_data.get('confidence', None)
+                    confidence_weight = ts_edge_data.get('confidence_weight', None)
+
                     transition_data = get_transition_data(cur_state, next_state,
-                                weight=weight, control=control, ts=ts, fsa=fsa)
+                                                          weight=weight, control=control, confidence=confidence, confidence_weight=confidence_weight, ts=ts,
+                                                          fsa=fsa)
                     product_model.g.add_edge(cur_state, next_state,
                                              attr_dict=transition_data)
                     # Mark as final if final in fsa
@@ -248,8 +258,16 @@ def ts_times_fsa(ts, fsa, from_current=False, expand_finals=True,
                     stack.append(next_state)
                 elif next_state not in product_model.g[cur_state]:
                     # Add transition w/ data
+                    # Get edge data from TS to preserve confidence
+                    ts_edge_data = ts.g[ts_state][ts_next_state] if ts.g.has_edge(ts_state, ts_next_state) else {}
+
+                    # Extract confidence from TS edge
+                    confidence = ts_edge_data.get('confidence', None)
+                    confidence_weight = ts_edge_data.get('confidence_weight', None)
+
                     transition_data = get_transition_data(cur_state, next_state,
-                                weight=weight, control=control, ts=ts, fsa=fsa)
+                                                          weight=weight, control=control, confidence=confidence,confidence_weight=confidence_weight, ts=ts,
+                                                          fsa=fsa)
                     product_model.g.add_edge(cur_state, next_state,
                                              attr_dict=transition_data)
 
